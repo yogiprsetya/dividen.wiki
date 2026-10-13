@@ -75,6 +75,10 @@ Target Users: Indonesian stock market (IDX) retail investors who use Stockbit di
   - Export filtered list to CSV.
   - 1-click copy ticker list (e.g. `ASII,BBCA,PTBA`) for broker watchlist pasting.
 
+### Module 4: `history-db` (`lib/db/`)
+
+- Server-side SQLite (Drizzle + `better-sqlite3`) storing dividend history in the `history` table. See [SPEC-history-db](SPEC-history-db).
+
 ---
 
 ## Commands
@@ -210,7 +214,7 @@ export function classifyBuyWindow(
   - Handle malformed or unexpected CSV rows gracefully with descriptive diagnostic messages.
   - Maintain mobile responsiveness across all views (cards on mobile, table on desktop).
 - **Ask First:**
-  - Adding persistent backend storage, database, or server APIs.
+  - Adding persistent backend storage, database, or server APIs (except `history-db`, approved in [SPEC-history-db](SPEC-history-db)).
   - Adding heavy charting libraries when lightweight CSS/SVG charts suffice.
 - **Never:**
   - Send user financial data or uploaded CSV files to any external server or telemetry endpoint.
